@@ -1,5 +1,5 @@
 {
-  "name": "foodDeliveryApp-react-vite",
+  "name": "travelLandingPage-react-vite",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "framer-motion": "^13.1.0",
     "lucide-react": "^1.28.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

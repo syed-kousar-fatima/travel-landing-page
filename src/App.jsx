@@ -1,73 +1,93 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
+import { useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
-import { CartProvider } from './context/CartContext';
-import { WishlistProvider } from './context/WishlistContext';
-
-import Navbar from './components/common/Navbar';
-import MobileBottomNav from './components/layout/MobileBottomNav';
-import AnimatedCart from './components/cart/AnimatedCart';
-import Footer from './components/common/Footer';
-import FoodDetails from './components/restaurant/FoodDetails';
-
-
-import Home from './pages/Home';
-import RestaurantListing from './pages/RestaurantListing';
-import RestaurantDetails from './pages/RestaurantDetails';
-import Offers from './pages/Offers';
-import Cart from './pages/Cart';
-import Checkout from './pages/Checkout';
-import OrderConfirmation from './pages/OrderConfirmation';
-import OrderTracking from './pages/OrderTracking';
-import Wishlist from './pages/Wishlist';
-import Auth from './pages/Auth'; 
-
-const AppContent = () => {
-  const [isCartOpen, setIsCartOpen] = useState(false);
-
-  return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-950 transition-colors duration-300">
-      <Navbar onCartClick={() => setIsCartOpen(true)} />
-      
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-24 lg:pb-12">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/restaurants" element={<RestaurantListing />} />
-          <Route path="/restaurant/:id" element={<RestaurantDetails />} />
-          <Route path="/food/:id" element={<FoodDetails />} />
-          <Route path="/offers" element={<Offers />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/confirmation" element={<OrderConfirmation />} />
-          <Route path="/track" element={<OrderTracking />} />
-          <Route path="/wishlist" element={<Wishlist />} />
-          <Route path="/login" element={<Auth />} /> 
-        </Routes>
-      </main>
-
-      <Footer />
-      <AnimatedCart 
-        isOpen={isCartOpen} 
-        onClose={() => setIsCartOpen(false)} 
-      />
-      
-      <MobileBottomNav onCartClick={() => setIsCartOpen(true)} />
-    </div>
-  );
-};
-
+import Navbar from './components/layout/Navbar';
+import Hero from './components/sections/Hero';
+import Destinations from './components/sections/Destinations';
+import Packages from './components/sections/Packages';
+import WhyChooseUs from './components/sections/WhyChooseUs';
+import About from './components/sections/About';
+import Testimonials from './components/sections/Testimonial';
+import Newsletter from './components/sections/Newsletter';
+import Footer from './components/layout/Footer';
+import FloatingActions from './components/common/FloatingActions';
+import Auth from './components/sections/Auth';
+import DestinationDetails from './components/sections/DestinationDetails';
+import PackageDetails from './components/sections/PackageDetails';
+import Contact from './components/sections/Contact';
+import Wishlist from './components/sections/Wishlist'; 
+import ImageCarousel from './components/sections/ImageCarousel';
 function App() {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [selectedItem, setSelectedItem] = useState(null);
+
+  const handleExploreDestination = (destination) => {
+    setSelectedItem(destination);
+    setCurrentPage('details');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const handleViewPackage = (pkg) => {
+    setSelectedItem(pkg);
+    setCurrentPage('package-details');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const handleNavigation = (page) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <ThemeProvider>
-      <CartProvider>
-        <WishlistProvider>
-          <Router>
-            <AppContent />
-          </Router>
-        </WishlistProvider>
-      </CartProvider>
+      <div className="min-h-screen bg-white dark:bg-slate-950 transition-colors duration-500 overflow-x-hidden">
+        <Navbar onNavigate={handleNavigation} />
+
+        <main>
+          {currentPage === 'home' && (
+            <>
+              <Hero />
+              <ImageCarousel />
+              <section id="destinations">
+                <Destinations onExplore={handleExploreDestination} />
+              </section>
+              <WhyChooseUs />
+              <section id="packages">
+                <Packages onViewPackage={handleViewPackage} />
+              </section>
+              <section id="about">
+                <About />
+              </section>
+              <Testimonials />
+              <Newsletter />
+            </>
+          )}
+          {currentPage === 'contact' && (
+            <Contact onBack={() => handleNavigation('home')} />
+          )}
+          {currentPage === 'wishlist' && (
+            <Wishlist 
+              onBack={() => handleNavigation('home')} 
+              onExplore={handleExploreDestination} 
+            />
+          )}
+          {currentPage === 'auth' && (
+            <Auth onBack={() => handleNavigation('home')} />
+          )}
+          {currentPage === 'details' && (
+            <DestinationDetails 
+              destination={selectedItem} 
+              onBack={() => handleNavigation('home')} 
+            />
+          )}
+          {currentPage === 'package-details' && (
+            <PackageDetails 
+              packageData={selectedItem} 
+              onBack={() => handleNavigation('home')} 
+            />
+          )}
+        </main>
+        <Footer />
+        <FloatingActions />
+      </div>
     </ThemeProvider>
   );
 }

@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Manrope:wght@400;600;800&family=Poppins:wght@300;400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,69 +7,35 @@
 
 @layer base {
   html {
-    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
   }
-  
+
   body {
-    @apply font-sans text-gray-900 dark:text-slate-50 antialiased;
+    @apply font-para bg-white text-slate-900 transition-colors duration-500;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
   }
 
   h1, h2, h3, h4 {
-    @apply font-display;
+    @apply font-heading;
   }
 }
 
 @layer components {
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none; 
-    scrollbar-width: none; 
-  }
-
-  .glass-morphism {
-    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border border-white/20 dark:border-slate-800/50;
+  .section-padding {
+    @apply py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto;
   }
 }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.5s ease-out forwards;
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-slate-900;
 }
 
-
-input[type="checkbox"], input[type="radio"] {
-  @apply cursor-pointer transition-all duration-200;
-}
-
-input[type="checkbox"]:checked, input[type="radio"]:checked {
-  @apply bg-primary border-primary;
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.animate-pulse {
-  background: linear-gradient(90deg, 
-    rgba(229, 231, 235, 1) 25%, 
-    rgba(243, 244, 246, 1) 50%, 
-    rgba(229, 231, 235, 1) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite linear;
-}
-
-.dark .animate-pulse {
-  background: linear-gradient(90deg, 
-    rgba(30, 41, 59, 1) 25%, 
-    rgba(51, 65, 85, 1) 50%, 
-    rgba(30, 41, 59, 1) 75%
-  );
-  background-size: 200% 100%;
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-primary/40 rounded-full hover:bg-brand-primary/60 transition-all;
 }
