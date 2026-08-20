@@ -1,112 +1,59 @@
+import React from 'react';
+import { X, Leaf } from 'lucide-react';
+import Button from '../common/Button';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { HiX, HiGlobe } from 'react-icons/hi';
-import Button from '../ui/Button';
-
-const MobileMenu = ({ isOpen, setIsOpen, links, onNavigate }) => {
-  
-  const handleAuthClick = () => {
-    onNavigate('auth');
-    setIsOpen(false);
-  };
-
-  const handleLinkClick = () => {
-    onNavigate('home');
-    setIsOpen(false);
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, x: 50 },
-    show: { 
-      opacity: 1, 
-      x: 0, 
-      transition: { type: 'spring', stiffness: 100, damping: 15 } 
-    }
-  };
-
+const MobileMenu = ({ isOpen, setIsOpen, links }) => {
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ x: '100%' }}
-          animate={{ x: 0 }}
-          exit={{ x: '100%' }}
-          transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          className="fixed inset-0 z-[60] md:hidden bg-white dark:bg-slate-900 flex flex-col"
-        >
-         
-          <div className="flex justify-between items-center px-6 py-5 border-b border-slate-100 dark:border-slate-800">
-            <div className="flex items-center gap-2">
-              <div className="bg-brand-primary p-1.5 rounded-lg shadow-md shadow-brand-primary/20">
-                <HiGlobe className="text-white w-6 h-6" />
-              </div>
-              <span className="font-heading text-xl font-bold text-slate-900 dark:text-white">
-                Travel<span className="text-brand-secondary">Go</span>
+    <div className={`lg:hidden fixed inset-0 z-[100] transform transition-transform duration-300 ease-in-out ${
+      isOpen ? 'translate-x-0' : 'translate-x-full'
+    }`}>
+      <div className="absolute inset-0 bg-white dark:bg-background-dark px-6 py-5">
+        <div className="flex items-center justify-between mb-12">
+          <div className="flex items-center gap-2">
+            <div className="bg-primary-light dark:bg-primary-dark p-1.5 rounded-lg">
+              <Leaf className="text-white" size={24} />
+            </div>
+            <div className="flex flex-col leading-tight">
+              <span className="text-2xl font-bold text-text-light dark:text-text-dark">
+                EcoSaaS
+              </span>
+              <span className="text-[8px] font-medium text-primary-light dark:text-primary-dark uppercase tracking-wider">
+                Empowering a Greener Future
               </span>
             </div>
-            
-            <button 
-              onClick={() => setIsOpen(false)}
-              className="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-slate-200 transition-colors"
-              aria-label="Close menu"
-            >
-              <HiX className="w-6 h-6" />
-            </button>
           </div>
+          
+          <button 
+            onClick={() => setIsOpen(false)}
+            className="p-2 text-text-light dark:text-text-dark hover:bg-surface-light dark:hover:bg-surface-dark rounded-full transition-colors"
+          >
+            <X size={32} />
+          </button>
+        </div>
 
-          <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            animate="show"
-            className="flex-1 px-8 py-10 flex flex-col space-y-8 overflow-y-auto"
-          >
-            {links.map((link) => (
-              <motion.a
-                variants={itemVariants}
-                key={link.name}
-                href={link.href}
-                onClick={handleLinkClick}
-                className="font-heading text-4xl font-bold text-slate-900 dark:text-white hover:text-brand-primary dark:hover:text-brand-secondary transition-colors border-b border-slate-50 dark:border-slate-800 pb-4"
-              >
-                {link.name}
-              </motion.a>
-            ))}
-          </motion.div>
-         
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="px-8 py-10 border-t border-slate-100 dark:border-slate-800 space-y-4"
-          >
-            <p className="text-center font-para text-sm text-slate-500 dark:text-slate-400 mb-2">
-              Ready for your next adventure?
-            </p>
-            <Button 
-              onClick={handleAuthClick}
-              variant="primary" 
-              className="w-full py-4 text-lg font-bold rounded-2xl shadow-xl shadow-brand-primary/20"
+        <div className="flex flex-col gap-6">
+          {links.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className="text-xl font-semibold text-text-light dark:text-text-dark border-b border-border-light dark:border-border-dark pb-4"
             >
-              Login / Sign Up
+              {link.name}
+            </a>
+          ))}
+          
+          <div className="flex flex-col gap-4 mt-8">
+            <button className="w-full py-4 font-bold text-text-light dark:text-text-dark border border-border-light dark:border-border-dark rounded-xl">
+              Login
+            </button>
+            <Button className="w-full py-4 rounded-xl">
+              Get Started
             </Button>
-            <p className="text-center font-para text-xs text-slate-400 dark:text-slate-500 pt-2">
-              Explore the world with TravelGo
-            </p>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 

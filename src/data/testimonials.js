@@ -1,27 +1,26 @@
-
 export const testimonials = [
   {
     id: 1,
-    userName: "Sara",
-    destination: "Bali",
-    rating: 5,
-    review: "The best travel experience of my life! Everything from booking to the actual tour was seamless and professional. Bali was breathtaking.",
-    userImage: "https://i.pinimg.com/736x/17/42/f8/1742f880a65b82501c058f686e503d95.jpg"
+    quote: "EcoSaaS has transformed the way we manage sustainability. The insights are invaluable and helped us reduce our footprint by 30%!",
+    author: "Sarah Johnson",
+    role: "Sustainability Manager, GreenTech",
+    avatar: "/src/assets/images/sarah.jpg",
+    rating: 5
   },
   {
     id: 2,
-    userName: "Michael Chen",
-    destination: "Tokyo",
-    rating: 5,
-    review: "Incredible attention to detail. The local guides provided by TravelGo made our Japan trip truly authentic and stress-free.",
-    userImage: "https://i.pinimg.com/736x/c9/fd/1c/c9fd1c15fafe7bb5d0182de3403ef1a2.jpg"
+    quote: "The platform is easy to use and has helped us reduce costs while improving our environmental impact significantly.",
+    author: "Michael Smith",
+    role: "CEO, EcoSolutions",
+    avatar: "/src/assets/images/michael.jpg",
+    rating: 5
   },
   {
     id: 3,
-    userName: "Emma Wilson",
-    destination: "Paris",
-    rating: 4,
-    review: "A wonderful romantic getaway. The hotel selection was top-notch and the itinerary was perfectly balanced between sightseeing and relaxation.",
-    userImage: "https://i.pinimg.com/736x/53/b4/02/53b4021fe8f5a4f8bda020f645130161.jpg"
+    quote: "A must-have tool for any organization serious about sustainability and ESG compliance. Highly recommended!",
+    author: "Emily Davis",
+    role: "Operations Director, CleanFuture",
+    avatar: "/src/assets/images/emily.jpg",
+    rating: 5
   }
 ];

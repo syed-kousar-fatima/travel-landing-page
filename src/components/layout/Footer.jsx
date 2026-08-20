@@ -1,90 +1,160 @@
-
-import { HiMail, HiPhone, HiLocationMarker, HiGlobe } from 'react-icons/hi';
-import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import React from "react";
+import { Leaf, Send } from "lucide-react";
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaLinkedinIn,
+  FaInstagram,
+} from "react-icons/fa";
+import Container from "./Container";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  const footerLinks = {
+    "Quick Links": [
+      "Home",
+      "Features",
+      "Solutions",
+      "About Us",
+      "Pricing",
+      "Contact",
+    ],
+    Solutions: [
+      "Energy Management",
+      "Waste Management",
+      "Water Management",
+      "ESG Reporting",
+      "Supply Chain",
+    ],
+    Resources: [
+      "Blog",
+      "Case Studies",
+      "Help Center",
+      "Privacy Policy",
+      "Terms of Service",
+    ],
+  };
+
+  const socialIcons = [
+    { Icon: FaFacebookF, href: "#" },
+    { Icon: FaTwitter, href: "#" },
+    { Icon: FaLinkedinIn, href: "#" },
+    { Icon: FaInstagram, href: "#" },
+  ];
+
   return (
-    <footer className="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 pt-20 pb-10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-     
-          <div className="space-y-6">
-            <div className="flex items-center gap-2">
-              <div className="bg-brand-primary p-1.5 rounded-lg">
-                <HiGlobe className="text-white w-6 h-6" />
+    <footer className="bg-surface-light dark:bg-surface-dark pt-20 pb-10 border-t border-border-light dark:border-border-dark">
+      <Container>
+        {/* Main Footer */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+          {/* Brand */}
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-2 mb-6">
+              <div className="bg-primary-light dark:bg-primary-dark p-2 rounded-lg">
+                <Leaf className="text-white" size={20} />
               </div>
-              <span className="font-heading text-2xl font-black tracking-tighter text-slate-900 dark:text-white">
-                Travel<span className="text-brand-secondary">Go</span>
-              </span>
+
+              <div className="flex flex-col leading-tight">
+                <span className="text-2xl font-bold text-text-light dark:text-text-dark">
+                  EcoSaaS
+                </span>
+                <span className="text-[8px] font-medium text-primary-light dark:text-primary-dark uppercase tracking-wider">
+                  Empowering a Greener Future
+                </span>
+              </div>
             </div>
-            
-            <p className="font-para text-slate-500 dark:text-slate-400 leading-relaxed text-sm">
-              Making your travel dreams a reality since 2010. Explore the world's most beautiful destinations with our premium packages and expert guidance.
+
+            <p className="text-muted-light dark:text-muted-dark mb-8 max-w-sm leading-relaxed">
+              EcoSaaS provides smart sustainability solutions to help
+              businesses and communities create a greener, healthier planet.
             </p>
-            
+
+            {/* Social Icons */}
             <div className="flex gap-4">
-              {[FaFacebook, FaTwitter, FaInstagram, FaLinkedin].map((Icon, i) => (
-                <a 
-                  key={i} 
-                  href="#" 
-                  className="p-2.5 rounded-xl bg-white dark:bg-slate-900 shadow-sm text-brand-primary hover:bg-brand-primary hover:text-white transition-all duration-300 border border-slate-100 dark:border-slate-800"
+              {socialIcons.map(({ Icon, href }, index) => (
+                <a
+                  key={index}
+                  href={href}
+                  className="w-10 h-10 flex items-center justify-center rounded-full border border-border-light dark:border-border-dark text-muted-light dark:text-muted-dark hover:bg-primary-light hover:text-white hover:border-primary-light transition-all duration-300"
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon size={16} />
                 </a>
               ))}
             </div>
           </div>
-          <div>
-            <h4 className="font-heading text-lg font-bold text-slate-900 dark:text-white mb-6">Quick Links</h4>
-            <ul className="space-y-4 font-body text-sm text-slate-600 dark:text-slate-400">
-              <li><a href="#" className="hover:text-brand-primary transition-colors">Destinations</a></li>
-              <li><a href="#packages" className="hover:text-brand-primary transition-colors">Special Packages</a></li>
-              <li><a href="#about" className="hover:text-brand-primary transition-colors">About Company</a></li>
-              <li><a href="#" className="hover:text-brand-primary transition-colors">Travel Blog</a></li>
-            </ul>
-          </div>
 
+          {/* Footer Links */}
+          {Object.entries(footerLinks).map(([title, links]) => (
+            <div key={title}>
+              <h4 className="font-bold mb-6 text-text-light dark:text-text-dark">
+                {title}
+              </h4>
+
+              <ul className="space-y-3">
+                {links.map((link) => (
+                  <li key={link}>
+                    <a
+                      href="#"
+                      className="text-sm text-muted-light dark:text-muted-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors"
+                    >
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {/* Newsletter */}
           <div>
-            <h4 className="font-heading text-lg font-bold text-slate-900 dark:text-white mb-6">Destinations</h4>
-            <ul className="space-y-4 font-body text-sm text-slate-600 dark:text-slate-400">
-              <li><a href="#" className="hover:text-brand-primary transition-colors">Thailand Adventure</a></li>
-              <li><a href="#" className="hover:text-brand-primary transition-colors">Bali Nature Escape</a></li>
-              <li><a href="#" className="hover:text-brand-primary transition-colors">Maldives Luxury</a></li>
-              <li><a href="#" className="hover:text-brand-primary transition-colors">Paris Experience</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-heading text-lg font-bold text-slate-900 dark:text-white mb-6">Contact Us</h4>
-            <ul className="space-y-5 font-body text-sm text-slate-600 dark:text-slate-400">
-              <li className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-brand-primary/10 text-brand-primary">
-                  <HiPhone className="w-4 h-4" />
-                </div>
-                <span>+91 9876543210</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-brand-primary/10 text-brand-primary">
-                  <HiMail className="w-4 h-4" />
-                </div>
-                <span>support@travelgo.com</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-brand-primary/10 text-brand-primary">
-                  <HiLocationMarker className="w-4 h-4" />
-                </div>
-                <span>123,Madhapur,Hyderabad</span>
-              </li>
-            </ul>
+            <h4 className="font-bold mb-6 text-text-light dark:text-text-dark">
+              Newsletter
+            </h4>
+
+            <p className="text-sm text-muted-light dark:text-muted-dark mb-4">
+              Stay updated with our latest news and sustainability tips.
+            </p>
+
+            <div className="relative">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="w-full px-4 py-3 rounded-lg bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark text-sm text-text-light dark:text-text-dark outline-none focus:ring-2 focus:ring-primary-light"
+              />
+
+              <button
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-primary-light dark:bg-primary-dark p-2 rounded-md text-white hover:scale-105 transition-transform"
+              >
+                <Send size={16} />
+              </button>
+            </div>
           </div>
         </div>
-        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 text-center">
-          <p className="font-para text-xs text-slate-500 dark:text-slate-400 tracking-wide">
-            © {currentYear} TravelGo. All rights reserved. Designed for the modern explorer.
+
+        {/* Bottom Footer */}
+        <div className="pt-8 border-t border-border-light dark:border-border-dark flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-muted-light dark:text-muted-dark">
+            © {currentYear} EcoSaaS. All rights reserved.
           </p>
+
+          <div className="flex gap-6 text-sm">
+            <a
+              href="#"
+              className="text-muted-light dark:text-muted-dark hover:text-primary-light transition-colors"
+            >
+              Privacy Policy
+            </a>
+
+            <a
+              href="#"
+              className="text-muted-light dark:text-muted-dark hover:text-primary-light transition-colors"
+            >
+              Terms of Service
+            </a>
+          </div>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 };

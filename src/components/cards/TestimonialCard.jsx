@@ -1,41 +1,36 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Star, Quote } from 'lucide-react';
 
-import { HiStar } from 'react-icons/hi';
-import { FaQuoteRight } from 'react-icons/fa'; 
-import Card from '../ui/Card';
-
-const TestimonialCard = ({ testimonial }) => {
+const TestimonialCard = ({ quote, author, role, avatar, rating = 5 }) => {
   return (
-    <Card className="p-8 relative h-full flex flex-col justify-between">
-      <FaQuoteRight className="absolute top-6 right-8 text-slate-100 dark:text-slate-700 w-12 h-12 -z-0" />
-      
-      <div className="relative z-10">
-        <div className="flex gap-1 mb-6 text-brand-secondary">
-          {[...Array(5)].map((_, i) => (
-            <HiStar key={i} className={`w-5 h-5 ${i < testimonial.rating ? 'fill-current' : 'text-slate-200'}`} />
-          ))}
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      whileHover={{ y: -5 }}
+      className="bg-white dark:bg-surface-dark p-10 rounded-[2.5rem] border border-border-light dark:border-border-dark relative shadow-sm hover:shadow-xl transition-all duration-300"
+    >
+      <Quote className="absolute top-10 right-10 text-primary-light/5 dark:text-primary-dark/5" size={80} />
+      <div className="flex gap-1 mb-8">
+        {[...Array(rating)].map((_, i) => (
+          <Star key={i} size={18} className="fill-yellow-400 text-yellow-400" />
+        ))}
+      </div>
+      <p className="text-xl text-text-light dark:text-text-dark italic mb-10 leading-relaxed font-medium">
+        "{quote}"
+      </p>
+      <div className="flex items-center gap-5">
+        <div className="relative">
+          <img src={avatar} alt={author} className="w-14 h-14 rounded-2xl object-cover shadow-md" />
+          <div className="absolute -bottom-2 -right-2 bg-primary-light w-5 h-5 rounded-full border-2 border-white dark:border-surface-dark" />
         </div>
-
-        <p className="font-para italic text-slate-600 dark:text-slate-300 mb-8 leading-relaxed text-lg">
-          "{testimonial.review}"
-        </p>
-
-        <div className="flex items-center gap-4 mt-auto">
-          <img 
-            src={testimonial.userImage} 
-            alt={testimonial.userName} 
-            className="w-14 h-14 rounded-full object-cover border-2 border-brand-primary shadow-md"
-          />
-          <div>
-            <h4 className="font-heading font-bold text-slate-900 dark:text-white">
-              {testimonial.userName}
-            </h4>
-            <p className="text-xs text-brand-primary font-body font-bold uppercase tracking-wider">
-              Visited {testimonial.destination}
-            </p>
-          </div>
+        <div>
+          <h4 className="font-extrabold text-text-light dark:text-text-dark text-lg">{author}</h4>
+          <p className="text-sm font-semibold text-muted-light dark:text-muted-dark">{role}</p>
         </div>
       </div>
-    </Card>
+    </motion.div>
   );
 };
 
